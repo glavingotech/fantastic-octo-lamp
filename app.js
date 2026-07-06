@@ -1,14 +1,52 @@
-const game = document.querySelector("#game");
+//Creation de la variable de selection
+let choix;
+let nbElements = 3;
 
-init();
 
-function init() {setBackgroundColor()}
+document.querySelectorAll(".boite").forEach(boite=>{
+    boite.addEventListener("dragstart",()=>{
+        choix = boite;
+    });
+});
 
-function random(number) {
-  return Math.floor(Math.random() * number);
-}
+// Les Zones
+document.querySelectorAll(".zone").forEach(zone=>{
 
-function setBackgroundColor() {
-    const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
-    game.style.backgroundColor = randomColor;
-}
+    zone.addEventListener("dragover",(e)=>{
+        e.preventDefault();
+    });
+
+    zone.addEventListener("drop",(e)=>{
+        e.preventDefault();
+
+        // Vérification
+        if(choix.dataset.zone === zone.id){
+         /* zone.appendChild(choix);  */
+            zone.replaceWith(choix);
+            alert("Déplacement récu !");
+            nbElements--;
+            if(nbElements === 0){
+              document.getElementById("titre2").textContent = "Vous avez 0 colis à déplacer !";
+              document.getElementById("titre2").style.color = "red";
+            }
+        }else{
+            alert("Le poid ne correspond pas à la place !");
+        }
+    });
+    
+});
+
+document.querySelector(".monbouton").addEventListener("click",()=>{
+    location.reload();
+
+})
+
+
+
+document.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'r') {
+        event.preventDefault();   
+        location.reload();     
+        alert("Page rechargée !");
+    }
+});
